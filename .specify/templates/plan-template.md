@@ -31,7 +31,14 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Spec-Driven Development: All development follows spec-driven methodology
+- [ ] In-Memory Storage Only: No external storage, databases, or file persistence
+- [ ] Clean Architecture: Clear separation of concerns maintained
+- [ ] Python 3.13+ Compliance: Code compatible with Python 3.13+
+- [ ] Simple CLI Interaction: Intuitive command-line interface
+- [ ] Task Entity Standard: Each task has id, title, description, completed status
+- [ ] Code Quality: Code is readable, testable, and modular
+- [ ] No feature creep: Implementation stays within Basic Level requirements
 
 ## Project Structure
 

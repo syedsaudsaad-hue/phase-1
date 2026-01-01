@@ -48,9 +48,10 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create project structure per implementation plan ensuring clean architecture
+- [ ] T002 Initialize Python 3.13+ project with dependencies (no external storage dependencies)
+- [ ] T003 [P] Configure linting and formatting tools for readable, testable code
+- [ ] T004 [P] Set up spec-driven development workflow with specification templates
 
 ---
 
@@ -62,12 +63,13 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T005 Create base Task entity with id, title, description, completed status
+- [ ] T006 [P] Implement in-memory storage mechanism (no external persistence)
+- [ ] T007 [P] Setup CLI interface framework for user interaction
+- [ ] T008 Create base models/entities that all stories depend on
+- [ ] T009 Configure error handling and logging infrastructure
+- [ ] T010 Setup environment configuration management
+- [ ] T011 Implement clean architecture layers (entities, use cases, interface adapters, frameworks)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -88,11 +90,11 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
+- [ ] T012 [P] [US1] Create Task model in src/models/task.py with id, title, description, completed status
+- [ ] T013 [P] [US1] Create TodoService in src/services/todo_service.py for in-memory operations
+- [ ] T014 [US1] Implement CLI command handler in src/cli/commands.py (depends on T012, T013)
+- [ ] T015 [US1] Implement create task functionality in src/features/create_task.py
+- [ ] T016 [US1] Add validation and error handling following clean architecture
 - [ ] T017 [US1] Add logging for user story 1 operations
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
@@ -150,12 +152,13 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
+- [ ] TXXX [P] Documentation updates in docs/ ensuring Python 3.13+ compatibility
+- [ ] TXXX Code cleanup and refactoring maintaining clean architecture principles
+- [ ] TXXX Performance optimization for in-memory operations
 - [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Security hardening for CLI interface
+- [ ] TXXX Run quickstart.md validation ensuring no feature creep beyond Basic Level
+- [ ] TXXX Verify all code is readable, testable, and modular as per constitution
 
 ---
 

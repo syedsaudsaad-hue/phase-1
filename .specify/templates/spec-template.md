@@ -80,25 +80,29 @@
 <!--
   ACTION REQUIRED: The content in this section represents placeholders.
   Fill them out with the right functional requirements.
+  All requirements must comply with the project constitution.
 -->
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: System MUST follow spec-driven development methodology
+- **FR-002**: System MUST use in-memory storage only (no external persistence)
+- **FR-003**: System MUST implement clean architecture with separation of concerns
+- **FR-004**: System MUST be compatible with Python 3.13+
+- **FR-005**: System MUST provide a simple CLI interface for user interaction
+- **FR-006**: Each task MUST have id, title, description, and completed status
+- **FR-007**: System MUST be readable, testable, and modular
+- **FR-008**: System MUST not exceed Basic Level feature requirements
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-009**: System MUST [specific capability] - [NEEDS CLARIFICATION: details not specified]
+- **FR-010**: System MUST [behavior] - [NEEDS CLARIFICATION: requirements not specified]
 
 ### Key Entities *(include if feature involves data)*
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+- **Task**: Represents a todo item with id, title, description, and completed status
+- **TodoApplication**: Core application that manages tasks in memory and provides CLI interface
 
 ## Success Criteria *(mandatory)*
 

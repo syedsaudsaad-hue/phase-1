@@ -1,55 +1,84 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT
+Version change: 1.0.0 → 1.1.0
+Modified principles: N/A
+Added sections: Core Principles (VII), Additional Constraints for Advanced Features
+Removed sections: N/A
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated
+- .specify/templates/tasks-template.md ✅ updated
+- .specify/commands/*.toml ⚠ pending review
+Follow-up TODOs: None
+-->
+
+# Todo In-Memory Console Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development
+All development must follow spec-driven development methodology; Features and functionality must be defined in specifications before implementation; All code changes must have corresponding specification updates to ensure traceability and requirements compliance.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. In-Memory Storage Only
+Application must use in-memory storage only; No external storage, databases, or file persistence allowed; All data must exist solely in application memory during runtime; Clean architecture and separation of concerns must be maintained despite memory-only storage.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Clean Architecture
+Application must follow clean architecture principles with clear separation of concerns; Business logic must be independent of frameworks and external concerns; Layers must be properly separated (entities, use cases, interface adapters, frameworks and drivers); Dependencies must flow inward only.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Python 3.13+ Compliance
+Code must be written for Python 3.13+ only; All features and syntax must be compatible with Python 3.13+; Leverage modern Python features available in 3.13+ where appropriate; No backward compatibility with older Python versions required.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Simple CLI Interaction
+Application must provide a simple command-line interface; User interactions must be intuitive and straightforward; Commands must be clear and well-documented; Error messages must be helpful and user-friendly.
 
-### [PRINCIPLE_6_NAME]
+### VI. Task Entity Standard
+Each task must have: id, title, description, and completed status; Task entity must be well-defined with clear properties and behaviors; All task operations must maintain data integrity; Task lifecycle must be properly managed (create, read, update, delete, mark complete/incomplete).
 
+### VII. Advanced Features Constraints
+Advanced features must not introduce background daemons or schedulers; Recurring logic must be deterministic and predictable; Reminder system must be CLI-based without external notification services; Application must remain runnable via `uv run main.py` or equivalent single command execution.
 
-[PRINCIPLE__DESCRIPTION]
+## Additional Constraints
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Technology stack requirements:
+- Python 3.13+ as primary language
+- Standard library for core functionality
+- No external dependencies unless absolutely necessary
+- Modular, testable, and readable code structure
+- No feature creep beyond Basic Level requirements
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Advanced features requirements:
+- No background daemons or schedulers allowed
+- Recurring logic must be deterministic and predictable
+- Reminder system must be CLI-based only
+- No external notification services (email, push, SMS)
+- App must remain runnable via `uv run main.py` or equivalent single command
+- Advanced features must maintain in-memory only constraint
+- All advanced features must be optional and not break existing functionality
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Code quality requirements:
+- Code must be readable, testable, and modular
+- Proper error handling and validation
+- Consistent naming conventions
+- Comprehensive documentation for public interfaces
+- Unit tests for all business logic
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+
+All development must follow the spec-driven approach:
+- Specifications must be written and approved before implementation
+- Code must be written to match specifications exactly
+- Tests must be written to validate against specifications
+- Implementation must be traceable back to specifications
+
+Code review requirements:
+- All pull requests must verify compliance with constitution
+- Code must follow clean architecture principles
+- All tests must pass before merging
+- Specifications must be updated if implementation changes requirements
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices for this project; All team members must comply with these principles; Amendments to this constitution require documentation of rationale and approval from project leadership; All features and changes must align with these core principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All pull requests and code reviews must verify compliance with this constitution; Complexity must be justified with clear benefits; Use specification documents for detailed development guidance.
+
+**Version**: 1.1.0 | **Ratified**: 2025-01-01 | **Last Amended**: 2025-01-01

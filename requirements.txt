@@ -1,0 +1,3 @@
+# Requirements for Todo In-Memory Console Application
+# Note: This application uses only Python standard library
+# No external dependencies required per constitution
